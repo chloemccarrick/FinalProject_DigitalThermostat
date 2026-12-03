@@ -42,3 +42,7 @@ void Sensor::update(HVACState state){
         currentTemp = MIN_TEMP_F;
     }
 }
+
+void Sensor::reset(){
+    currentTemp = DEFAULT_TEMP_F;
+}

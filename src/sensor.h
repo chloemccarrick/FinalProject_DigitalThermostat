@@ -7,7 +7,7 @@ const double MAX_TEMP_F = 110.0;
 const double HEAT_RATE_F = 0.5;
 const double COOL_RATE_F = 0.75;
 const double HEAT_LOSS_F = 0.25;
-
+const double DEFAULT_TEMP_F = 70.0;
 
 class Sensor{
     private:
@@ -19,6 +19,7 @@ class Sensor{
     bool setTemperature(double newTemp);
     void applyDisturbance(double change);
     void update(HVACState state);
+    void reset();
 };
 
 #endif
