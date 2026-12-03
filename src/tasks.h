@@ -10,7 +10,7 @@ void taskSetTarget(ThermostatController &cntrl);
 void taskSetMode(ThermostatController &cntrl);
 void taskShowStatus(const ThermostatController &cntrl);
 void taskReset(ThermostatController &cntrl);
-void taskRunSim(Sensor &s);
+void taskRunSim(ThermostatController &ctrl, Sensor &s, HVACSystem &h);
 void taskDisturbance(Sensor &s);
 void taskShowHistory(const ThermostatController &cntrl);
 //void taskSaveLog(const ThermostatController &cntrl, const Logger &log);

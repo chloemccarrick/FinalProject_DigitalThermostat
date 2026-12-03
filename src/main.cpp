@@ -24,7 +24,7 @@ const int MINUTES_PER_STEP = 1; // each step represents one minute
 
 
 /* Chloe's tasks*/
-void taskRunSim (Sensor& sensor){
+void taskRunSim (ThermostatController& controller, Sensor& sensor, HVACSystem& hvac){
     double startTemp; 
     cout << "Starting room temperature in F (" << MIN_TEMP_F << "-" << MAX_TEMP_F << "): ";
     cin >> startTemp;
@@ -45,10 +45,10 @@ void taskRunSim (Sensor& sensor){
         return;
     }
 
-    cout << "Minute Temp (F)\n";
+    cout << "Minute Temp (F) State\n";
     for(int i=1; i <= steps; i++){
-        //todo: controller goes here
-        cout << i*MINUTES_PER_STEP << "      " << sensor.readTemperature() << "\n";
+        controller.step();
+        cout << i*MINUTES_PER_STEP << "      " << sensor.readTemperature() << "     " << hvac.stateToString() << "\n";
     }
 }
 
@@ -111,7 +111,7 @@ int main(){
             case 1: taskShowStatus(controller); break;
             case 2: taskSetTarget(controller); break;
             case 3: taskSetMode(controller); break;
-            case 4: taskRunSim(sensor); break;
+            case 4: taskRunSim(controller, sensor, hvac); break;
             case 5: taskDisturbance(sensor); break;
             case 6: taskHistory(); break;
             case 7: taskSaveLog(); break;
