@@ -1,5 +1,5 @@
 #include <iostream>
-#include "sensor.h"
+#include "tasks.h"
 using namespace std;
 
 const int MAX_STEPS = 100; // longest the sim can go for 
@@ -7,17 +7,7 @@ const int MINUTES_PER_STEP = 1; // each step represents one minute
 
 /* riyas tasks*/
 
-void taskShowStatus(){
-    cout << "T4 Show system status: not implemented yet\n";
-}
 
-void taskSetTarget(){
-    cout << "T2 Set target temperature: not implemented yet\n";
-}
-
-void taskSetMode (){
-    cout << "T3 Set mode and deadband: not implemented yet\n";
-}
 
 
 /* Chloe's tasks*/
@@ -88,6 +78,8 @@ void showMenu(){
 
 int main(){
     Sensor sensor(DEFAULT_TEMP_F);
+    HVACSystem hvac; 
+    ThermostatController controller(&sensor, &hvac);
     bool running = true;
     while(running){
         showMenu();
@@ -101,14 +93,14 @@ int main(){
         }
 
         switch (choice){
-            case 1: taskShowStatus(); break;
-            case 2: taskSetTarget(); break;
-            case 3: taskSetMode(); break;
+            case 1: taskShowStatus(controller); break;
+            case 2: taskSetTarget(controller); break;
+            case 3: taskSetMode(controller); break;
             case 4: taskRunSim(sensor); break;
             case 5: taskDisturbance(sensor); break;
             case 6: taskHistory(); break;
             case 7: taskSaveLog(); break;
-            case 8: cout << "add later"; break;
+            case 8: taskReset(controller); break;
             case 0: running = false; break;
             default: cout << "Invalid input\n"; 
         }

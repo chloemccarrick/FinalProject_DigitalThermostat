@@ -14,11 +14,6 @@ void HVACSystem::reset() {
     stepsCooling = 0;
 }
 
-// T5 Chloe: reseeding makes a fresh run repeat the same numbers
-void Sensor::reset() {
-    currentTemp = kStartTemp;
-    rng.seed(kSeed);
-}
 
 // T5 Riya: one call resets every part, so none can be forgotten
 void ThermostatController::reset() {
