@@ -1,4 +1,5 @@
 #include <iostream>
+#include "sensor.h"
 using namespace std;
 
 /* riyas tasks*/
@@ -21,8 +22,18 @@ void taskRunSim (){
     cout << "T6 Run simulation: not implemented yet\n";
 }
 
-void taskDisturbance () {
-    cout << "T8 Inject disturbance: not implemented yet\n";
+void taskDisturbance (Sensor& sensor) {
+    double change;
+    cout << "Enter temperature change in F ( e.g. 8 for a heat wave, or -10 for an open window: )";
+    cin >> change;
+    if (cin.fail()){
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Please enter a number.\n";
+        return;
+    }
+    sensor.applyDisturbance(change);
+    cout << "Disturbance applied. Room is now " << sensor.readTemperature() << "F\n";
 }
 
 void taskHistory (){
@@ -48,6 +59,7 @@ void showMenu(){
 }
 
 int main(){
+    Sensor sensor(70.0);
     bool running = true;
     while(running){
         showMenu();
@@ -65,7 +77,7 @@ int main(){
             case 2: taskSetTarget(); break;
             case 3: taskSetMode(); break;
             case 4: taskRunSim(); break;
-            case 5: taskDisturbance(); break;
+            case 5: taskDisturbance(sensor); break;
             case 6: taskHistory(); break;
             case 7: taskSaveLog(); break;
             case 0: running = false; break;
