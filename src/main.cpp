@@ -53,6 +53,12 @@ int main(){
         showMenu();
         int choice;
         cin >> choice;
+        if (cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Please enter a number from 0-7. \n";
+            continue;
+        }
 
         switch (choice){
             case 1: taskShowStatus(); break;
