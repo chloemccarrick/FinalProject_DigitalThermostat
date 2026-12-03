@@ -41,6 +41,15 @@ int main(){
     s.applyDisturbance(10.0);
     check(s.readTemperature() == MAX_TEMP_F, "disturbance clamps at 110 F");
 
+    s.setTemperature(70.0);
+    s.update(HVACState:: HEATING);
+    check(s.readTemperature() == 70.5, "heating raises temp by 0.5 F");
+    s.setTemperature(70.0);
+    s.update(HVACState:: COOLING);
+    check(s.readTemperature() == 69.25, "cooling lowered temp by 0.5 F");
+    s.setTemperature(70.0);
+    s.update(HVACState:: STANDBY);
+    check(s.readTemperature() == 69.75, "standby lowered the temp by 0.25");
     cout << "\n" << passed << " passed, " << failed << " failed\n";
     return 0; 
 
