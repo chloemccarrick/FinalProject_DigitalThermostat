@@ -1,3 +1,4 @@
 #compiled program and build files(rebuilt from source, never committed)
-*.0
+thermostat
+*.o
 *.exe
