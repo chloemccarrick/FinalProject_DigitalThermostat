@@ -46,5 +46,5 @@ void taskShowHistory(const ThermostatController &ctrl) {
     for (const LogEntry &e : h) {
         printHistoryRow(e);
     }
-    cout << h.size() << "entries.\n";
+    cout << h.size() << " entries.\n";
 }

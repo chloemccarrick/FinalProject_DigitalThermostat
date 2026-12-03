@@ -10,7 +10,7 @@ using namespace std;
 
 // T3 Riya
 bool ThermostatController::setDeadband(double d) { 
-   if (d <= kMinDeadband || d >= kMaxDeadband) {
+   if (d < kMinDeadband || d > kMaxDeadband) {
         return false;
    } else {
     deadband = d; 

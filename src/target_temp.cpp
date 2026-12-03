@@ -10,7 +10,7 @@ using namespace std;
 
 // T2 Riya
 bool ThermostatController::setTarget(double t) {
-    if ( t <= kMinTarget || t >= kMaxTarget) {
+    if (t < kMinTarget || t > kMaxTarget) {
         return false;
     } else {
         targetTemp = t; 
