@@ -1,54 +1,125 @@
 //Menu & main loop
 //Menu displays, each option calls one task function, 0 exits cleanly
 
-/*
+
 // main.cpp - Digital Thermostat Simulation, EECE 2140 final project
 // Team: Chloe McCarrick & Riya Virajpet. Creates the objects and runs the
 // menu loop; each menu option calls exactly one task function. (Owner: Riya)
 #include <iostream>
 #include "controller.h"
 #include "hvac.h"
-#include "logger.h"
+//#include "logger.h"
 #include "menu.h"
 #include "sensor.h"
-//#include "tasks.h"
+#include "tasks.h"
 
 using namespace std;
 
-int main()
-{
-    Sensor sensor;
-    HVACSystem hvac;
-    ThermostatController controller(&sensor, &hvac);
-    Logger logger("thermostat_log.csv");
+const int MAX_STEPS = 100; // longest the sim can go for 
+const int MINUTES_PER_STEP = 1; // each step represents one minute
 
-    while (true)
+/* riyas tasks*/
+
+
+
+
+/* Chloe's tasks*/
+void taskRunSim (ThermostatController& controller, Sensor& sensor, HVACSystem& hvac){
+    double startTemp; 
+    cout << "Starting room temperature in F (" << MIN_TEMP_F << "-" << MAX_TEMP_F << "): ";
+    cin >> startTemp;
+    if(cin.fail() || !sensor.setTemperature(startTemp)){
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid temperature. \n";
+        return;
+    }
+
+    int steps;
+    cout << "Number of steps (1-" << MAX_STEPS << "): ";
+    cin >> steps;
+    if(cin.fail() || steps<1 || steps > MAX_STEPS ){
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid number of steps.\n";
+        return;
+    }
+
+    cout << "Minute Temp (F) State\n";
+    for(int i=1; i <= steps; i++){
+        controller.step();
+        cout << i*MINUTES_PER_STEP << "      " << sensor.readTemperature() << "     " << hvac.stateToString() << "\n";
+    }
+}
+
+void taskDisturbance (Sensor& sensor) {
+    double change;
+    cout << "Enter temperature change in F ( e.g. 8 for a heat wave, or -10 for an open window): ";
+    cin >> change;
+    if (cin.fail()){
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Please enter a number.\n";
+        return;
+    }
+    sensor.applyDisturbance(change);
+    cout << "Disturbance applied. Room is now " << sensor.readTemperature() << "F\n";
+}
+
+void taskHistory (){
+    cout << "T9 View history log: not implemented yet \n";
+}
+
+void taskSaveLog(){
+    cout << "T10 Save log to file: not implemented yet\n";
+}
+
+
+void showMenu(){
+    cout << "\n===== Digital Thermostat =====\n";
+    cout << "1. Show system status\n";
+    cout << "2. Set Target temperature\n";
+    cout << "3. Set mode and deadband\n";
+    cout << "4. Run simulation\n";
+    cout << "5. Inject disturbance\n";
+    cout << "6. View history log\n";
+    cout << "7. Save log to file\n";
+    cout << "8. Reset system\n";
+    cout << "0. Exit\n";
+    cout << "Choose an option: ";
+}
+
+int main(){
+    Sensor sensor(DEFAULT_TEMP_F);
+    HVACSystem hvac; 
+    ThermostatController controller(&sensor, &hvac);
+    //Logger logger("thermostat_log.csv");
+    bool running = true;
+    while (running)
     {
         showMenu();
-        int choice = readMenuChoice();
-        if (choice == -2) break;   // end of input: exit cleanly
+        int choice;
+        cin >> choice;
+        if (cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Please enter a number from 0-7. \n";
+            continue;
+        }
 
-        switch (choice)
-        {
+        switch (choice){
             case 1: taskShowStatus(controller); break;
             case 2: taskSetTarget(controller); break;
             case 3: taskSetMode(controller); break;
-            case 4: taskRunSimulation(controller, sensor); break;
-            case 5: taskSetAmbient(sensor); break;
-            case 6: taskDisturbance(sensor); break;
-            case 7: taskShowHistory(controller); break;
-            case 8: taskSaveLog(controller, logger); break;
-            case 9: taskReset(controller); break;
-            case 0:
-                cout << "Goodbye.\n";
-                return 0;
-            default:
-                cout << "Invalid option. Enter a number from 0 to 9.\n";
+            case 4: taskRunSim(controller, sensor, hvac); break;
+            case 5: taskDisturbance(sensor); break;
+            case 6: taskHistory(); break;
+            case 7: taskSaveLog(); break;
+            case 8: taskReset(controller); break;
+            case 0: running = false; break;
+            default: cout << "Invalid input\n"; 
         }
-        if (cin.eof()) break;
     }
-    cout << "Input ended. Goodbye.\n";
+
     return 0;
 }
-
-*/
