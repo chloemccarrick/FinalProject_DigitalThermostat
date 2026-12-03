@@ -4,7 +4,7 @@
 
 #include "controller.h"
 #include "sensor.h"
-#include "logger.h"
+//#include "logger.h"
 
 void taskSetTarget(ThermostatController &cntrl);
 void taskSetMode(ThermostatController &cntrl);
@@ -14,7 +14,7 @@ void taskRunSimulation(ThermostatController &cntrl, const Sensor &s);
 void taskSetAmbient(Sensor &s);
 void taskDisturbance(Sensor &s);
 void taskShowHistory(const ThermostatController &cntrl);
-void taskSaveLog(const ThermostatController &cntrl, const Logger &log);
+//void taskSaveLog(const ThermostatController &cntrl, const Logger &log);
 
 void printHistoryHeader();
 void printHistoryRow(const LogEntry &e);
