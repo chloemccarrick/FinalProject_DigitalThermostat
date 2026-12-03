@@ -47,12 +47,11 @@ void taskRunSim (Sensor& sensor){
         //todo: controller goes here
         cout << i*MINUTES_PER_STEP << "      " << sensor.readTemperature() << "\n";
     }
-    cout << "T6 Run simulation: not implemented yet\n";
 }
 
 void taskDisturbance (Sensor& sensor) {
     double change;
-    cout << "Enter temperature change in F ( e.g. 8 for a heat wave, or -10 for an open window: )";
+    cout << "Enter temperature change in F ( e.g. 8 for a heat wave, or -10 for an open window): ";
     cin >> change;
     if (cin.fail()){
         cin.clear();
@@ -82,12 +81,13 @@ void showMenu(){
     cout << "5. Inject disturbance\n";
     cout << "6. View history log\n";
     cout << "7. Save log to file\n";
+    cout << "8. Reset system\n";
     cout << "0. Exit\n";
     cout << "Choose an option: ";
 }
 
 int main(){
-    Sensor sensor(70.0);
+    Sensor sensor(DEFAULT_TEMP_F);
     bool running = true;
     while(running){
         showMenu();
@@ -108,6 +108,7 @@ int main(){
             case 5: taskDisturbance(sensor); break;
             case 6: taskHistory(); break;
             case 7: taskSaveLog(); break;
+            case 8: cout << "add later"; break;
             case 0: running = false; break;
             default: cout << "Invalid input\n"; 
         }
