@@ -94,8 +94,8 @@ int main(){
     HVACSystem hvac; 
     ThermostatController controller(&sensor, &hvac);
     //Logger logger("thermostat_log.csv");
-
-    while (true)
+    bool running = true;
+    while (running)
     {
         showMenu();
         int choice;
@@ -114,9 +114,9 @@ int main(){
             case 4: taskRunSim(sensor); break;
             case 5: taskDisturbance(sensor); break;
             case 6: taskHistory(); break;
-            //case 7: taskSaveLog(); break;
+            case 7: taskSaveLog(); break;
             case 8: taskReset(controller); break;
-            case 0: break;
+            case 0: running = false; break;
             default: cout << "Invalid input\n"; 
         }
     }
