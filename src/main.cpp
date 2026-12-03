@@ -2,6 +2,8 @@
 #include "sensor.h"
 using namespace std;
 
+const int MAX_STEPS = 100; // longest the sim can go for 
+
 /* riyas tasks*/
 
 void taskShowStatus(){
@@ -18,7 +20,32 @@ void taskSetMode (){
 
 
 /* Chloe's tasks*/
-void taskRunSim (){
+void taskRunSim (Sensor& sensor){
+    double startTemp; 
+    cout << "Starting room temperature in F (" << MIN_TEMP_F << "-" << MAX_TEMP_F << "): ";
+    cin >> startTemp;
+    if(cin.fail() || !sensor.setTemperature(startTemp)){
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid temperature. \n";
+        return;
+    }
+
+    int steps;
+    cout << "Number of steps (1-" << MAX_STEPS << "): ";
+    cin >> steps;
+    if(cin.fail() || steps<1 || steps > MAX_STEPS ){
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid number of steps.\n";
+        return;
+    }
+
+    cout << "Step Temp (F)\n";
+    for(int i=1; i <= steps; i++){
+        //todo: controller goes here
+        cout << i << "      " << sensor.readTemperature() << "\n";
+    }
     cout << "T6 Run simulation: not implemented yet\n";
 }
 
@@ -76,7 +103,7 @@ int main(){
             case 1: taskShowStatus(); break;
             case 2: taskSetTarget(); break;
             case 3: taskSetMode(); break;
-            case 4: taskRunSim(); break;
+            case 4: taskRunSim(sensor); break;
             case 5: taskDisturbance(sensor); break;
             case 6: taskHistory(); break;
             case 7: taskSaveLog(); break;
