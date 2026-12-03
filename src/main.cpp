@@ -3,6 +3,7 @@
 using namespace std;
 
 const int MAX_STEPS = 100; // longest the sim can go for 
+const int MINUTES_PER_STEP = 1; // each step represents one minute
 
 /* riyas tasks*/
 
@@ -41,10 +42,10 @@ void taskRunSim (Sensor& sensor){
         return;
     }
 
-    cout << "Step Temp (F)\n";
+    cout << "Minute Temp (F)\n";
     for(int i=1; i <= steps; i++){
         //todo: controller goes here
-        cout << i << "      " << sensor.readTemperature() << "\n";
+        cout << i*MINUTES_PER_STEP << "      " << sensor.readTemperature() << "\n";
     }
     cout << "T6 Run simulation: not implemented yet\n";
 }
