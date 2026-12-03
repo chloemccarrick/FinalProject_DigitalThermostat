@@ -20,6 +20,78 @@ const int MINUTES_PER_STEP = 1; // each step represents one minute
 
 /* riyas tasks*/
 
+ThermostatController::ThermostatController(Sensor *s, HVACSystem *h)
+    : sensor(s), hvac(h) {}
+
+const int MAX_TRIES = 3; // readers give up after this many bad inputs
+
+// Reads one whole line; true only if the entire line is a number in [low, high]
+bool readDouble(const string &prompt, double low, double high, double &out) {
+    for (int tries = 0; tries < MAX_TRIES; tries++) {
+        cout << prompt;
+        string line;
+        if (!getline(cin, line)) {
+            return false;
+        }
+        try {
+            size_t used = 0;
+            double value = stod(line, &used);
+            if (line.find_first_not_of(" \t", used) == string::npos && value >= low && value <= high) {
+                out = value;
+                return true;
+            }
+        } catch (...) {
+            // not a number, fall through to error message
+        }
+        cout << "Please enter a number from " << low << " to " << high << ".\n";
+    }
+    cout << "Too many invalid tries.\n";
+    return false;
+}
+
+bool readInt(const string &prompt, int low, int hi, int &out) {
+    for (int tries = 0; tries < MAX_TRIES; tries++) {
+        cout << prompt;
+        string line;
+        if (!getline(cin, line)) {
+            return false;
+        }
+        try {
+            size_t used = 0;
+            int value = stoi(line, &used);
+            if (line.find_first_not_of(" \t", used) == string::npos && value >= low && value <= hi) {
+                out = value;
+                return true;
+            }
+        } catch (...) {
+            // not a number, fall through to error message
+        }
+        cout << "Please enter a whole number from " << low << " to " << hi << ".\n";
+    }
+    cout << "Too many invalid tries.\n";
+    return false;
+}
+
+bool readYesNo(const string &prompt, bool &out) {
+    for (int tries = 0; tries < MAX_TRIES; tries++) {
+        cout << prompt;
+        string line;
+        if (!getline(cin, line)) {
+            return false;
+        }
+        if (line == "y" || line == "Y" || line == "yes") {
+            out = true;
+            return true;
+        }
+        if (line == "n" || line == "N" || line == "no") {
+            out = false;
+            return true;
+        }
+        cout << "Please enter y or n.\n";
+    }
+    cout << "Too many invalid tries.\n";
+    return false;
+}
 
 
 
@@ -66,10 +138,6 @@ void taskDisturbance (Sensor& sensor) {
     cout << "Disturbance applied. Room is now " << sensor.readTemperature() << "F\n";
 }
 
-void taskHistory (){
-    cout << "T9 View history log: not implemented yet \n";
-}
-
 void taskSaveLog(){
     cout << "T10 Save log to file: not implemented yet\n";
 }
@@ -103,9 +171,10 @@ int main(){
         if (cin.fail()){
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "Please enter a number from 0-7. \n";
+            cout << "Please enter a number from 0-8. \n";
             continue;
         }
+        cin.ignore(1000, '\n'); // drop the Enter so line-based readers start clean
 
         switch (choice){
             case 1: taskShowStatus(controller); break;
@@ -113,7 +182,7 @@ int main(){
             case 3: taskSetMode(controller); break;
             case 4: taskRunSim(controller, sensor, hvac); break;
             case 5: taskDisturbance(sensor); break;
-            case 6: taskHistory(); break;
+            case 6: taskShowHistory(controller); break;
             case 7: taskSaveLog(); break;
             case 8: taskReset(controller); break;
             case 0: running = false; break;
