@@ -1,54 +1,71 @@
-//Menu & main loop
-//Menu displays, each option calls one task function, 0 exits cleanly
-
-/*
-// main.cpp - Digital Thermostat Simulation, EECE 2140 final project
-// Team: Chloe McCarrick & Riya Virajpet. Creates the objects and runs the
-// menu loop; each menu option calls exactly one task function. (Owner: Riya)
 #include <iostream>
-#include "controller.h"
-#include "hvac.h"
-#include "logger.h"
-#include "menu.h"
-#include "sensor.h"
-//#include "tasks.h"
-
 using namespace std;
 
-int main()
-{
-    Sensor sensor;
-    HVACSystem hvac;
-    ThermostatController controller(&sensor, &hvac);
-    Logger logger("thermostat_log.csv");
+/* riyas tasks*/
 
-    while (true)
-    {
-        showMenu();
-        int choice = readMenuChoice();
-        if (choice == -2) break;   // end of input: exit cleanly
-
-        switch (choice)
-        {
-            case 1: taskShowStatus(controller); break;
-            case 2: taskSetTarget(controller); break;
-            case 3: taskSetMode(controller); break;
-            case 4: taskRunSimulation(controller, sensor); break;
-            case 5: taskSetAmbient(sensor); break;
-            case 6: taskDisturbance(sensor); break;
-            case 7: taskShowHistory(controller); break;
-            case 8: taskSaveLog(controller, logger); break;
-            case 9: taskReset(controller); break;
-            case 0:
-                cout << "Goodbye.\n";
-                return 0;
-            default:
-                cout << "Invalid option. Enter a number from 0 to 9.\n";
-        }
-        if (cin.eof()) break;
-    }
-    cout << "Input ended. Goodbye.\n";
-    return 0;
+void taskShowStatus(){
+    cout << "T4 Show system status: not implemented yet\n";
 }
 
-*/
+void taskSetTarget(){
+    cout << "T2 Set target temperature: not implemented yet\n";
+}
+
+void taskSetMode (){
+    cout << "T3 Set mode and deadband: not implemented yet\n";
+}
+
+
+/* Chloe's tasks*/
+void taskRunSim (){
+    cout << "T6 Run simulation: not implemented yet\n";
+}
+
+void taskDisturbance () {
+    cout << "T8 Inject disturbance: not implemented yet\n";
+}
+
+void taskHistory (){
+    cout << "T9 View history log: not implemented yet \n";
+}
+
+void taskSaveLog(){
+    cout << "T10 Save log to file: not implemented yet\n";
+}
+
+
+void showMenu(){
+    cout << "\n===== Digital Thermostat =====\n";
+    cout << "1. Show system status\n";
+    cout << "2. Set Target temperature\n";
+    cout << "3. Set mode and deadband\n";
+    cout << "4. Run simulation\n";
+    cout << "5. Inject disturbance\n";
+    cout << "6. View history log\n";
+    cout << "7. Save log to file\n";
+    cout << "0. Exit\n";
+    cout << "Choose an option: ";
+}
+
+int main(){
+    bool running = true;
+    while(running){
+        showMenu();
+        int choice;
+        cin >> choice;
+
+        switch (choice){
+            case 1: taskShowStatus(); break;
+            case 2: taskSetTarget(); break;
+            case 3: taskSetMode(); break;
+            case 4: taskRunSim(); break;
+            case 5: taskDisturbance(); break;
+            case 6: taskHistory(); break;
+            case 7: taskSaveLog(); break;
+            case 0: running = false; break;
+            default: cout << "Invalid input\n"; 
+        }
+    }
+
+    return 0;
+}
