@@ -26,6 +26,7 @@ HVACState ThermostatController::evaluate(double temp) const {
         if (current == HVACState::HEATING && temp < targetTemp) {
             return HVACState::HEATING;
         }
+        return HVACState::STANDBY;
     }
     if (coolAllowed) {
         if (temp > targetTemp + deadband) {
