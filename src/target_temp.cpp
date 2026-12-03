@@ -1,6 +1,6 @@
 //Set Target Temperature
 // User enters a target; input validated (e.g. 50–90 °F)
-// target_temp.cpp - T2 Set target temperature (owner: Riya Virajpet)
+// target_temp.cpp - T2 Set target temperature 
 #include "menu.h"
 #include "tasks.h"
 #include <iomanip>
