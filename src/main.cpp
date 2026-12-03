@@ -1,5 +1,18 @@
+//Menu & main loop
+//Menu displays, each option calls one task function, 0 exits cleanly
+
+
+// main.cpp - Digital Thermostat Simulation, EECE 2140 final project
+// Team: Chloe McCarrick & Riya Virajpet. Creates the objects and runs the
+// menu loop; each menu option calls exactly one task function. (Owner: Riya)
 #include <iostream>
+#include "controller.h"
+#include "hvac.h"
+//#include "logger.h"
+#include "menu.h"
+#include "sensor.h"
 #include "tasks.h"
+
 using namespace std;
 
 const int MAX_STEPS = 100; // longest the sim can go for 
@@ -80,8 +93,10 @@ int main(){
     Sensor sensor(DEFAULT_TEMP_F);
     HVACSystem hvac; 
     ThermostatController controller(&sensor, &hvac);
-    bool running = true;
-    while(running){
+    //Logger logger("thermostat_log.csv");
+
+    while (true)
+    {
         showMenu();
         int choice;
         cin >> choice;
@@ -99,9 +114,9 @@ int main(){
             case 4: taskRunSim(sensor); break;
             case 5: taskDisturbance(sensor); break;
             case 6: taskHistory(); break;
-            case 7: taskSaveLog(); break;
+            //case 7: taskSaveLog(); break;
             case 8: taskReset(controller); break;
-            case 0: running = false; break;
+            case 0: break;
             default: cout << "Invalid input\n"; 
         }
     }
