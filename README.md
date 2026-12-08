@@ -1,6 +1,9 @@
 # Digital Thermostat Simulation
 
-**Class:** EECE 2140 - Programming Fundamentals for Engineers **Names:** Riya Virajpet & Chloe McCarrick **Date:** December 6th, 2026 **Language:** C++
+**Class:** EECE 2140 - Programming Fundamentals for Engineers 
+**Names:** Riya Virajpet & Chloe McCarrick 
+**Date:** December 6th, 2026 
+**Language:** C++
 
 ## Description
 
