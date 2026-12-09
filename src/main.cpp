@@ -178,6 +178,10 @@ int main(){
         showMenu();
         int choice;
         cin >> choice;
+        if (cin.eof()) {          // input ended (Ctrl+D or end of a test file)
+            cout << "\nInput ended. Goodbye.\n";
+            break;
+        }
         if (cin.fail()){
             cin.clear();
             cin.ignore(1000, '\n');

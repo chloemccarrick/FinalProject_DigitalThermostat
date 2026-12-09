@@ -1,0 +1,7 @@
+4
+105
+1
+5
+20
+0
+//clamps at the 110 F sensor limit
