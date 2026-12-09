@@ -138,8 +138,18 @@ void taskDisturbance (Sensor& sensor) {
     cout << "Disturbance applied. Room is now " << sensor.readTemperature() << "F\n";
 }
 
-void taskSaveLog(){
-    cout << "T10 Save log to file: not implemented yet\n";
+void taskSaveLog(const ThermostatController& controller, const Logger& logger){
+    const vector<LogEntry>& history = controller.getHistory();
+    if(history.empty()){
+        cout << "No history to save. Run the simulation first (option 4).\n";
+        return;
+    }
+    if(logger.writeCsv(history)){
+        cout << "Saved" << history.size() << " minute to " << logger.getFilename() << "\n";
+    }else{
+        cout << "Error: could not write " << logger.getFilename() << "\n";
+    }
+    
 }
 
 
@@ -161,7 +171,7 @@ int main(){
     Sensor sensor(DEFAULT_TEMP_F);
     HVACSystem hvac; 
     ThermostatController controller(&sensor, &hvac);
-    //Logger logger("thermostat_log.csv");
+    Logger logger(DEFAULT_LOG_FILE);
     bool running = true;
     while (running)
     {
@@ -183,7 +193,7 @@ int main(){
             case 4: taskRunSim(controller, sensor, hvac); break;
             case 5: taskDisturbance(sensor); break;
             case 6: taskShowHistory(controller); break;
-            case 7: taskSaveLog(); break;
+            case 7: taskSaveLog(controller, logger); break;
             case 8: taskReset(controller); break;
             case 0: running = false; break;
             default: cout << "Invalid input\n"; 

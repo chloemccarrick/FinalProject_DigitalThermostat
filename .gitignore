@@ -4,3 +4,4 @@ thermostat
 *.exe
 test_sensor
 build/
+thermostat_log.csv
