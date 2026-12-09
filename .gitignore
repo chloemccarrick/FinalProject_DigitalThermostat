@@ -2,3 +2,5 @@
 thermostat
 *.o
 *.exe
+test_sensor
+build/
