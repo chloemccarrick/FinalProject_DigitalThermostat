@@ -145,7 +145,7 @@ void taskSaveLog(const ThermostatController& controller, const Logger& logger){
         return;
     }
     if(logger.writeCsv(history)){
-        cout << "Saved" << history.size() << " minute to " << logger.getFilename() << "\n";
+        cout << "Saved " << history.size() << " minute to " << logger.getFilename() << "\n";
     }else{
         cout << "Error: could not write " << logger.getFilename() << "\n";
     }
