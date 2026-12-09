@@ -6,3 +6,4 @@ test_sensor
 build/
 thermostat_log.csv
 test_controller
+.DS_Store
