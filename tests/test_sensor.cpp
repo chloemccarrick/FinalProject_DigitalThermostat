@@ -31,7 +31,7 @@ int main(){
     check(s.readTemperature() == 70.0, "temp unchanged after rejected vlaue");
 
 
-    check(s.setTemperature(MIN_TEMP_F) == true, "accepts miinimum 32 F");
+    check(s.setTemperature(MIN_TEMP_F) == true, "accepts minimum 32 F");
     check(s.setTemperature(MAX_TEMP_F)== true, "accepts maximum 110 F");
 
     s.setTemperature(70.0);

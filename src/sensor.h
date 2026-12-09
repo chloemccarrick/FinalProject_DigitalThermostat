@@ -1,3 +1,6 @@
+// sensor.h - Sensor class: room temperature, 
+//limits and drift model (owner: Chloe)
+
 #ifndef SENSOR_H
 #define SENSOR_H
 #include "hvac.h"

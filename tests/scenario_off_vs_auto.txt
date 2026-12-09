@@ -1,0 +1,13 @@
+3
+4
+1
+4
+70
+20
+8
+y
+4
+70
+20
+0
+//OFF drifts down, then reset to AUTO holds

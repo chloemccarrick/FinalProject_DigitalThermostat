@@ -1,0 +1,11 @@
+2
+120
+70
+4
+abc
+4
+70
+0
+abc
+0
+//bad input is reject, no crash

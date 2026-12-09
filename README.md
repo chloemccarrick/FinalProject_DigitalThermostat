@@ -1,13 +1,13 @@
 # Digital Thermostat Simulation
 
-**Class:** EECE 2140 - Programming Fundamentals for Engineers 
+**Class:** EECE 2140 - Computing Fundamentals for Engineers
 **Names:** Riya Virajpet & Chloe McCarrick 
-**Date:** December 6th, 2026 
+**Date:** December 11th, 2026 
 **Language:** C++
 
 ## Description
 
-This program simulates a digital home thermostat. A menu loop lets the user show the system status, set a target temperature, choose a mode (AUTO, HEAT, COOL or OFF) and a deadband, run the simulation, inject a sudden temperature change, view the history log, and reset the system. Each menu choice is handled by a switch case that calls one task function, and the menu repeats until the user enters 0.
+This program simulates a digital home thermostat. A menu loop lets the user show the system status, set a target temperature, choose a mode (AUTO, HEAT, COOL or OFF) and a deadband, run the simulation, inject a sudden temperature change, view the history log, save the history to a CSV file, and reset the system. Each menu choice is handled by a switch case that calls one task function, and the menu repeats until the user enters 0.
 
 During the simulation, each step represents one minute. The thermostat compares the room temperature to the target and deadband, decides whether the HVAC should heat, cool or stand by, and the room temperature changes to match. Every step is saved in a history log. All user input is checked: invalid values are rejected, and settings only change when the input is valid.
 
@@ -16,24 +16,23 @@ During the simulation, each step represents one minute. The thermostat compares 
 ```
 FinalProject_DigitalThermostat/
 ├── src/
-│   ├── main.cpp            # menu loop, input helpers, run simulation, disturbance
+│   ├── main.cpp            # menu loop; T6 run simulation, T8 disturbance, T10 save log
+│   ├── menu.h / menu.cpp   # menu declarations and validated input helpers
 │   ├── controller.h        # ThermostatController class (settings, control logic, history)
 │   ├── hvac.h              # HVACSystem class and HVACState enum
-│   ├── sensor.h            # Sensor class and temperature constants
-│   ├── sensor.cpp          # room temperature model
-│   ├── menu.h              # menu and input helper declarations
+│   ├── sensor.h / .cpp     # Sensor class: room temperature, limits, drift model
+│   ├── logger.h / .cpp     # Logger class: writes the history to a CSV file
 │   ├── tasks.h             # one function per menu task
-│   ├── sim_run.cpp         # T6: control decision and one simulation step
+│   ├── sim_run.cpp         # control decision (deadband + hysteresis) and one simulation step
 │   ├── target_temp.cpp     # T2: set target temperature
 │   ├── mode_deadband.cpp   # T3: set mode and deadband
 │   ├── system_status.cpp   # T4: show system status
 │   ├── system_reset.cpp    # T5: reset system
-│   ├── history_log.cpp     # T9: view history log
-│   └── thermostat_log.csv  # sample log output
+│   └── history_log.cpp     # T9: view history log
 ├── tests/
-│   └── test_sensor.cpp     # Sensor class tests (prints PASS/FAIL for each)
-├── log_save.cpp            # T10: save log to file (in progress, not built yet)
-├── logger.h                # Logger class for T10 (in progress)
+│   ├── test_sensor.cpp         # Sensor unit tests
+│   ├── test_controller.cpp     # Controller and HVAC unit tests
+│   └── scenario_*.txt          # scripted scenario inputs (normal, hot room, disturbance, edge, fault, OFF vs AUTO)
 └── README.md
 ```
 
@@ -67,7 +66,7 @@ No third-party libraries or environment variables are needed.
 | 4 | Run simulation | starting room temperature in °F, 32 to 110, then number of steps, 1 to 100 |
 | 5 | Inject disturbance | temperature change in °F (e.g. 8 for a heat wave, -10 for an open window) |
 | 6 | View history log | none |
-| 7 | Save log to file | none (not implemented yet) |
+| 7 | Save log to file | none (writes thermostat_log.csv) |
 | 8 | Reset system | y or n to confirm |
 | 0 | Exit | none |
 
@@ -84,6 +83,8 @@ No third-party libraries or environment variables are needed.
 | Run simulation | one line per minute: minute, room temperature, HVAC state |
 | History log with no steps yet | `No history yet. Run the simulation first (option 4).` |
 | Reset confirmed / cancelled | `System reset to defaults` / `Reset cancelled` |
+| Save log with no history yet | `No history to save. Run the simulation first (option 4).`|
+| Save log | `Saved <N> minutes to thermostat_log.csv`|
 
 The program prints the menu again after every task and exits with `return 0` when the user enters 0.
 
@@ -112,9 +113,9 @@ Choose an option: Target temperature (50-90 F): Target set to: 75.0 F
 
 ```
 Choose an option: Starting room temperature in F (32-110): Number of steps (1-100): Minute Temp (F) State
-1      65.5     HEATING
-2      66     HEATING
-3      66.5     HEATING
+1      65.50     HEATING
+2      66.00     HEATING
+3      66.50     HEATING
 ```
 
 **Example 3** (option 9):
@@ -159,13 +160,42 @@ Each test prints `PASS` or `FAIL`, followed by a total such as `12 passed, 0 fai
 | Cooling | Lowers the temperature by 0.75 °F |
 | Standby | Lowers the temperature by 0.25 °F |
 
+**Run the controller tests**
+
+```
+g++ -std=c++17 -Wall tests/test_controller.cpp src/sensor.cpp src/sim_run.cpp src/target_temp.cpp src/mode_deadband.cpp src/system_status.cpp src/system_reset.cpp src/history_log.cpp src/menu.cpp -o build/test_controller
+./build/test_controller
+```
+
+Expected: `17 passed, 0 failed`. Checks target and deadband limits, the deadband rule, hysteresis, OFF and HEAT modes, one simulation step, and reset.
+
+**Run the scenario tests**
+
+Each file in `tests/` holds the inputs for one scenario, one per line. Feed it to the program with `<`:
+
+```
+./build/thermostat < tests/scenario_normal.txt
+```
+
+| File | Expected result |
+|---|---|
+| scenario_normal.txt | Heats from 65 °F, 67.50 at minute 5 (hand check: 65 + 5 × 0.5), 70.00 at minute 10, then holds 68.75–70.25 °F |
+| scenario_hot_room.txt | Cools from 76 °F, 70.00 at minute 8 (hand check: 6 ÷ 0.75) |
+| scenario_disturbance.txt | +8 °F heat wave to 76.75 °F, back to 70.00 in 9 minutes |
+| scenario_edge.txt | Disturbance clamps at the 110 °F sensor limit |
+| scenario_fault.txt | Target 120, start "abc", 0 steps and menu "abc" are all rejected without crashing |
+| scenario_off_vs_auto.txt | OFF drifts to 65.00 °F in 20 minutes; AUTO holds 68.75–70.25 °F |
+
+## Team & Contributions
+
+- **Riya Virajpet:** ThermostatController (deadband + hysteresis logic, modes, history), HVACSystem, input helpers, T2 set target, T3 mode/deadband, T4 status, T5 reset
+- **Chloe McCarrick:** Sensor class and drift model, menu loop and input validation (T1), T6 run simulation, T8 disturbance, T10 Logger/CSV export, unit tests (Sensor, Controller), scenario test scripts, repository setup
+
 ## Limitations
 
 - The simulation is simplified. Heating, cooling and heat loss change the temperature by fixed amounts each minute, and the outdoor temperature is not modeled.
 - One step always equals one minute, and a single run is limited to 100 steps.
-- The history log is only kept in memory and is cleared when the program exits or the system is reset.
 - Run simulation and Inject disturbance give one try. Invalid input returns straight to the menu instead of asking again.
-- The simulation output does not use a fixed number of decimal places until another option sets it (e.g. `66` instead of `66.0`).
 
 ## Pseudocode
 
@@ -193,7 +223,7 @@ WHILE running
         CASE 4: RUN SIMULATION
         CASE 5: READ change, ADD change to room temperature (stay within 32-110)
         CASE 6: DISPLAY history table
-        CASE 7: DISPLAY "not implemented yet"
+        CASE 7: WRITE history to thermostat_log.csv
         CASE 8: ASK y/n, IF yes RESET everything to defaults and clear history
         CASE 0: SET running = false
         DEFAULT: DISPLAY "Invalid input"
@@ -222,4 +252,4 @@ RUN SIMULATION:
 
 ## AI-Use Disclosure
 
-AI (Claude) was used on this project to diagnose linker errors and to highlight pieces of code that the build was missing: the input validation helpers (`readInt`, `readDouble`, `readYesNo`) from problems stemming from merge errors. AI was used to help draft and format this README. 
+AI (Claude) was used on this project to diagnose linker errors and to highlight pieces of code that the build was missing: the input validation helpers (`readInt`, `readDouble`, `readYesNo`) from problems stemming from merge errors. AI was used to help draft and format this README. AI (Claude) was also used as a tutor to explain C++ concepts and walk through writing the Logger class, the controller unit tests.

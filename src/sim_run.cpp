@@ -1,6 +1,11 @@
 // sim_run.cpp - T6 Run simulation: control decision, HVAC state, one time step
 #include "controller.h"
 
+
+// Stores pointers to the shared sensor and HVAC so the controller works on the same objects as main
+ThermostatController::ThermostatController(Sensor *s, HVACSystem *h)
+    : sensor(s), hvac(h) {}
+
 // Counts each step spent heating or cooling
 void HVACSystem::setState(HVACState s) {
     state = s;

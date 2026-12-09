@@ -1,3 +1,4 @@
+// sensor.cpp - Sensor class code (owner: Chloe)
 #include "sensor.h"
 
 Sensor::Sensor(double startTemp){
