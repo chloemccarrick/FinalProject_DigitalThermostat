@@ -3,15 +3,17 @@
 
 
 // main.cpp - Digital Thermostat Simulation, EECE 2140 final project
-// Team: Chloe McCarrick & Riya Virajpet. Creates the objects and runs the
-// menu loop; each menu option calls exactly one task function. (Owner: Riya)
+// Team: Chloe McCarrick & Riya Virajpet. 
+//Creates the sensor, HVAC system, controller and logger, then runs the menu loop
+//Each menu option calls exactly one task function. (Menu, T6, T8, T10: Chloe. Input Helpers: Riya)
 #include <iostream>
 #include "controller.h"
 #include "hvac.h"
-//#include "logger.h"
+#include "logger.h"
 #include "menu.h"
 #include "sensor.h"
 #include "tasks.h"
+#include <iomanip>
 
 using namespace std;
 
@@ -116,7 +118,7 @@ void taskRunSim (ThermostatController& controller, Sensor& sensor, HVACSystem& h
         cout << "Invalid number of steps.\n";
         return;
     }
-
+    cout << fixed << setprecision(2);   // always show 2 decimals, e.g. 69.75
     cout << "Minute Temp (F) State\n";
     for(int i=1; i <= steps; i++){
         controller.step();
